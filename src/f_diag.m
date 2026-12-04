@@ -1,6 +1,6 @@
 function fx = f_diag(x, p)
 % Diagonal-Hessian function from Appendix A.2
-% x is the current point and p is the parameter assigned to our group
+% x = current point; p = parameter assigned to our group (4)
 
 % In the original sum, each interior sine term appears once with a plus
 % sign and once with a minus sign, so these terms cancel out
