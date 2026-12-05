@@ -18,5 +18,7 @@ i = (1:n)';  % column vector [1; 2; ...; n] used as coefficients in the sum
 gamma1 = gamma_diag(1, p);  % compute gamma_1(p) for the first sine term
 gamman = gamma_diag(n, p);  % compute gamma_n(p) for the last sine term
 
-fx = sum(i .* (1 - cos(x))) + gamma1 * sin(x(1)) - gamman * sin(x(n));
+fx = sum(2 * i .* sin(x / 2).^2) + gamma1 * sin(x(1)) - gamman * sin(x(n));
+% use a numerically more stable expression for 1-cos(x_i) near zero
+%fx = sum(i .* (1 - cos(x))) + gamma1 * sin(x(1)) - gamman * sin(x(n));
 end
