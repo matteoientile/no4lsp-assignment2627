@@ -6,6 +6,11 @@ if nargin < 10 || isempty(alpha0)  % use alpha0 = 1 if not specified
     alpha0 = 1;
 end
 
+type = upper(string(type));  % normalize the method type input
+if type ~= "FR" && type ~= "PR"
+    error('Invalid method type: use "FR" or "PR"');  % validate type before starting
+end
+
 k = 0;  % number of accepted optimization steps
 xk = x0(:);  % ensure the initial point is a column vector
 n = length(xk);  % number of optimization variables
@@ -31,13 +36,9 @@ while gradfk_norm > tolgrad && k < kmax
 
     j = 0;  % count backtracking reductions
     alphak = alpha0;  % start the line search from alpha0
-    armijo_satisfied = false;
+    armijo_satisfied = false;  % flag to track the Armijo condition
 
-    while j <= btmax
-        if alphak <= 1e-12  % stop if the step becomes too small
-            break
-        end
-
+    while j <= btmax && alphak > 1e-12  % stop if btmax is reached or step is too small
         fk_new = f(xk + alphak * pk);  % evaluate the candidate point
 
         if fk_new <= fk + c1 * alphak * gradfk_pk
@@ -45,11 +46,15 @@ while gradfk_norm > tolgrad && k < kmax
             break
         end
 
+        if j == btmax  % avoid an extra reduction after the last allowed trial
+            break
+        end
+
         alphak = rho * alphak;  % reduce the step length
         j = j + 1;  % record one backtracking reduction
     end
 
-    if ~armijo_satisfied || alphak <= 1e-12
+    if ~armijo_satisfied
         fprintf('Backtracking stopped at iteration %d\n', k);
         fprintf('alpha = %.3e, reductions = %d, gTp = %.3e\n', ...
             alphak, j, gradfk_pk);
@@ -67,10 +72,8 @@ while gradfk_norm > tolgrad && k < kmax
 
     if type == "FR"
         betak = (gradfk' * gradfk) / denominator;  % Fletcher-Reeves coefficient
-    elseif type == "PR"
-        betak = (gradfk' * (gradfk - gradfk_old)) / denominator;  % Polak-Ribiere coefficient
     else
-        error('Invalid method type: use "FR" or "PR"');
+        betak = (gradfk' * (gradfk - gradfk_old)) / denominator;  % Polak-Ribiere coefficient
     end
 
     pk = -gradfk + betak * pk;  % update the conjugate gradient direction

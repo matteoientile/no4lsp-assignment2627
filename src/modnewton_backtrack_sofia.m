@@ -27,7 +27,13 @@ while gradfk_norm > tolgrad && k < kmax
 
     Hk = Hessf(xk);  % Hessian at the current iterate
     diagH = full(diag(Hk));  % diagonal entries of the Hessian
-    tauk = max(0, beta - min(diagH));  % initial spectral shift
+    min_diag = min(diagH);  % smallest diagonal entry of the Hessian
+
+    if min_diag > 0
+        tauk = 0;  % no initial shift if all diagonal entries are positive
+    else
+        tauk = -min_diag + beta;  % initial spectral shift to make the diagonal positive
+    end
 
     if isdiag(Hk)  % diagonal Hessian in our assigned problem
         pk = -gradfk ./ (diagH + tauk);  % modified Newton direction, computed component-wise
@@ -56,13 +62,9 @@ while gradfk_norm > tolgrad && k < kmax
     gradfk_pk = gradfk' * pk;  % directional derivative, negative for descent
     alphak = alpha0;  % first attempt: full Newton step
     j = 0;  % number of backtracking reductions
-    armijo_satisfied = false;
+    armijo_satisfied = false;  % flag to track the Armijo condition
 
-    while j <= btmax
-        if alphak <= 1e-12  % reject excessively small step lengths
-            break
-        end
-
+    while j <= btmax && alphak > 1e-12  % stop if btmax is reached or step is too small
         fk_new = f(xk + alphak * pk);  % objective at the trial iterate
 
         if fk_new <= fk + c1 * alphak * gradfk_pk  % Armijo sufficient decrease
@@ -70,11 +72,15 @@ while gradfk_norm > tolgrad && k < kmax
             break
         end
 
+        if j == btmax  % avoid an extra reduction after the last allowed trial
+            break
+        end
+
         alphak = rho * alphak;  % reduce the step length
         j = j + 1;  % count the reduction
     end
 
-    if ~armijo_satisfied || alphak <= 1e-12
+    if ~armijo_satisfied
         fprintf('Backtracking stopped at iteration %d\n', k);
         fprintf('alpha = %.3e, reductions = %d, gTp = %.3e\n', ...
             alphak, j, gradfk_pk);

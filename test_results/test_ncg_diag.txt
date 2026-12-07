@@ -1,0 +1,62 @@
+TEST --- NONLINEAR CONJUGATE GRADIENT METHOD - Appendix A.2 (p = 4, diagonal Hessian)
+
+SETTING:
+
+dimensions = [2, 1000, 100000]; % dimensions required by the assignment
+kmax_values = [500, 5000, 10000]; % maximum iterations for each dimension
+tolgrad_values = [1.0e-06, 2.0e-05, 1.0e-02]; % gradient tolerances for each dimension
+
+c1 = 1.0e-04; % Armijo sufficient-decrease parameter
+rho = 0.5; % reduce the step length by half when Armijo fails
+btmax = 50; % maximum backtracking reductions
+alpha0 = 1; % initial step length for each line search
+type = "FR"; % Fletcher-Reeves method for Appendix A.2
+
+====================================================
+Method: Fletcher-Reeves NCG with Backtracking (Appendix A.2, p = 4)
+Dimension: n = 2
+Gradient tolerance: 1.0e-06
+Maximum iterations: 500
+Initial f(x): 2.3344862928
+Final f(x):   -1.8508441016
+Initial gradient norm: 2.340e+00
+Final gradient norm:   7.063e-07
+Iterations: 34 / 500
+Total backtracking reductions: 33
+Exp. convergence rate q: 0.3274
+Elapsed time: 0.0062 s
+Status: Converged
+Final point: x = [-1.16382570; 0.53474444]
+Output checks passed
+
+====================================================
+Method: Fletcher-Reeves NCG with Backtracking (Appendix A.2, p = 4)
+Dimension: n = 1000
+Gradient tolerance: 2.0e-05
+Maximum iterations: 5000
+Initial f(x): 230920.8580787910
+Final f(x):   -428.3114644394
+Initial gradient norm: 1.538e+04
+Final gradient norm:   1.967e-05
+Iterations: 873 / 5000
+Total backtracking reductions: 9866
+Exp. convergence rate q: 0.0477
+Elapsed time: 0.2222 s
+Status: Converged
+Output checks passed
+
+====================================================
+Method: Fletcher-Reeves NCG with Backtracking (Appendix A.2, p = 4)
+Dimension: n = 100000
+Gradient tolerance: 1.0e-02
+Maximum iterations: 10000
+Initial f(x): 2298595603.3390016556
+Final f(x):   -41444.6636202763
+Initial gradient norm: 1.536e+07
+Final gradient norm:   9.898e-03
+Iterations: 7885 / 10000
+Total backtracking reductions: 146282
+Exp. convergence rate q: N/A (trajectory not stored for n > 1000)
+Elapsed time: 73.8789 s
+Status: Converged
+Output checks passed
