@@ -16,5 +16,4 @@ end
 enorms = vecnorm(ek, 2, 1);
 ratios = enorms(2:end) ./ enorms(1:end-1);
 qseq = log(ratios(2:end)) ./ log(ratios(1:end-1));
-
 end

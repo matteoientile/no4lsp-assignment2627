@@ -15,5 +15,4 @@ end
 
 ek_tilde = diff(xseq, 1, 2);
 qseq = expconv_ek(ek_tilde);
-
 end
