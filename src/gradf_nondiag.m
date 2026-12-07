@@ -6,7 +6,7 @@ x_boundaries = [0; x; 0]; %include x0 = 0 and xn+1 = 0
 
 xi = x(2:end-1);
 xip1 = x(3:end);
-xim1 = x(1:end-1);
+xim1 = x(1:end-2);
 xip2 = x_boundaries(5:end);
 xim2 = x_boundaries(1:end-4);
 
