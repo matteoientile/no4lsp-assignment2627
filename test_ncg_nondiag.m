@@ -40,7 +40,7 @@ for t = 1:nTests
     [xk, fk, gradfk_norm, k, xseq, btseq] = ...
         ncg_backtrack(x0, f, gradf, kmax, tolgrad, ...
                       c1, rho, btmax, type, alpha0);
-    elapsed = toc;  % execution time in seconds
+    elapsed = toc;  % execution time
 
     iterations(t) = k;
     final_f(t) = fk;
