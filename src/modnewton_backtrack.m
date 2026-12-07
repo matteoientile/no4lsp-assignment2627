@@ -45,8 +45,9 @@ fk = f(xk);
 gradfk = gradf(xk);
 gradfk_norm = norm(gradfk);
 
-xseq = zeros(n, kmax);
-btseq = zeros(1, kmax);
+% Avoid to pre-allocate a huge amount of memory in case of large kmax
+xseq = zeros(n, min(kmax, 500));
+btseq = zeros(1, min(kmax, 500));
 
 
 
@@ -150,7 +151,7 @@ while ( gradfk_norm  > tolgrad) && (k < kmax)
         disp("Warning: function value INCREASED in this iteration")
     end
 
-    ends
+end
 
 % 3. PREP THE RESULTS
 xseq = xseq(:, 1:k);
