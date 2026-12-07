@@ -1,0 +1,64 @@
+TEST --- MODIFIED NEWTON METHOD - Problem 79 (q = 8, sparse non-diag Hessian)
+
+SETTING:
+
+dimensions = [2, 10^3, 10^5]; % dimensions required by the assignment
+kmax_values = [500, 5000, 10000]; % maximum iterations for each dimension
+tolgrad_values = [1e-6, 1e-6, 1e-6]; % gradient tolerances for each dimension
+
+c1 = 1e-4; % Armijo sufficient-decrease parameter
+rho = 0.5; % reduce the step length by half when Armijo fails
+btmax = 35; % maximum backtracking reductions (keeps rho^btmax >> eps_mach)
+alpha0 = 1; % initial step length for each line search
+type = "PR"; % Polak-Ribiere method for Problem 79
+
+
+====================================================
+Method: Polak-Ribiere NCG with Backtracking (Problem 79)
+Dimension: n = 2
+Gradient tolerance: 1.0e-06
+Maximum iterations: 500
+Initial f(x): 0.61
+Final f(x):   3.966340799e-15
+Initial gradient norm: 3.410e+00
+Final gradient norm:   4.135e-07
+Iterations: 28 / 500
+Total backtracking reductions: 100
+Exp. convergence rate q: 0.7875
+Elapsed time: 0.0087 s
+Status: Converged
+Final point: x = [-0.68545391; -0.55167318]
+Output checks passed
+
+====================================================
+Method: Polak-Ribiere NCG with Backtracking (Problem 79)
+Dimension: n = 1000
+Gradient tolerance: 1.0e-06
+Maximum iterations: 5000
+Initial f(x): 404.8
+Final f(x):   9.067657384e-15
+Initial gradient norm: 8.460e+00
+Final gradient norm:   2.501e-07
+Iterations: 160 / 5000
+Total backtracking reductions: 676
+Exp. convergence rate q: -1.1762
+Elapsed time: 0.0172 s
+Status: Converged
+Output checks passed
+
+====================================================
+Method: Polak-Ribiere NCG with Backtracking (Problem 79)
+Dimension: n = 100000
+Gradient tolerance: 1.0e-06
+Maximum iterations: 10000
+Initial f(x): 40499.8
+Final f(x):   12.32592004
+Initial gradient norm: 5.726e+01
+Final gradient norm:   8.658e-07
+Iterations: 382 / 10000
+Total backtracking reductions: 1601
+Exp. convergence rate q: -0.9274
+Elapsed time: 0.3464 s
+Status: Converged
+Output checks passed
+>> 

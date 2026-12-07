@@ -1,0 +1,69 @@
+TEST --- MODIFIED NEWTON METHOD - Problem 79 (q = 8, sparse non-diag Hessian)
+
+SETTING:
+dimensions = [2, 10^3, 10^5]; %dimensions to test
+kmax_values = [100, 100, 100]; % iteration limits
+tolgrad_values = [1e-6, 1e-6, 1e-6]; % gradient stopping tolerances
+beta_values = [1e-3, 1e-3, 1e-3]; % Hessian correction thresholds (Alg. 3.3)
+
+c1 = 1e-4; % Armijo parameter
+rho = 0.5; % backtracking reduction factor
+btmax = 35; % max backtracking reductions (keeps rho^btmax >> eps_mach)
+bkmax = 50; % max attempts to obtain a positive definite Bk
+
+#######################################
+"test_modnewton_nondiag.m" OUTPUT
+#######################################
+
+====================================================
+Method: Modified Newton with Backtracking (Problem 79)
+Dimension: n = 2
+Hessian correction beta: 1.0e-03
+Gradient tolerance: 1.0e-06
+Maximum iterations: 100
+Initial f(x): 0.61
+Final f(x):   8.873022008e-18
+Initial gradient norm: 3.410e+00
+Final gradient norm:   7.014e-09
+Iterations: 3 / 100
+Total backtracking reductions: 0
+Exp. convergence rate q: 2.0174
+Elapsed time: 0.0100 s
+Status: Converged
+Final point: x = [-0.68545389; -0.55167319]
+Output checks passed
+
+====================================================
+Method: Modified Newton with Backtracking (Problem 79)
+Dimension: n = 1000
+Hessian correction beta: 1.0e-03
+Gradient tolerance: 1.0e-06
+Maximum iterations: 100
+Initial f(x): 404.8
+Final f(x):   1.272959008e-24
+Initial gradient norm: 8.460e+00
+Final gradient norm:   1.016e-12
+Iterations: 6 / 100
+Total backtracking reductions: 0
+Exp. convergence rate q: 1.9855
+Elapsed time: 0.0051 s
+Status: Converged
+Output checks passed
+
+====================================================
+Method: Modified Newton with Backtracking (Problem 79)
+Dimension: n = 100000
+Hessian correction beta: 1.0e-03
+Gradient tolerance: 1.0e-06
+Maximum iterations: 100
+Initial f(x): 40499.8
+Final f(x):   2.192967624e-23
+Initial gradient norm: 5.726e+01
+Final gradient norm:   4.178e-12
+Iterations: 6 / 100
+Total backtracking reductions: 0
+Exp. convergence rate q: 2.0017
+Elapsed time: 0.0879 s
+Status: Converged
+Output checks passed
+>> 
