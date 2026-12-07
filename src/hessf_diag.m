@@ -12,13 +12,13 @@ end
 
 i = (1:n)';  % column vector [1; 2; ...; n] used as coefficients
 
-gamma1 = gamma_diag(1, p);  % coefficient of the first sine term
-gamman = gamma_diag(n, p);  % coefficient of the last sine term
+gamma = gamma_diag(i, p);  % compute all coefficients gamma_i(p)
 
-diagH = i .* cos(x);  % second derivative of i*(1-cos(x_i))
+sine_coeff = 2 * gamma;  % coefficients of the sine terms
+sine_coeff(n) = -(n - 1) * gamma(n);  % adjust the coefficient of the last sine term
 
-diagH(1) = diagH(1) - gamma1 * sin(x(1));  % second derivative of +gamma_1*sin(x_1)
-diagH(n) = diagH(n) + gamman * sin(x(n));  % second derivative of -gamma_n*sin(x_n)
+diagH = i .* cos(x) - sine_coeff .* sin(x);
+% compute the second derivative of the objective function component-wise
 
 hessf = spdiags(diagH, 0, n, n);  % build an n-by-n sparse matrix with diagH on its main diagonal
 end
