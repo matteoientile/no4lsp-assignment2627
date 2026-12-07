@@ -105,6 +105,11 @@ while (gradfk_norm > tolgrad) && (k < kmax)
     % Compute new search direction
     pk = -gradfk + betak * pk;
 
+    % Restart to steepest descent if conjugate direction is not a descent direction
+    if gradfk' * pk >= 0
+        pk = -gradfk;
+    end
+
     % Store results 
     k = k+1;
     xseq(:, k) = xk;
