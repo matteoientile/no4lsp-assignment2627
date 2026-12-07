@@ -45,8 +45,8 @@ gradfk = gradf(xk);
 gradfk_norm = norm(gradfk);
 pk = -gradfk; % Initial search direction
 
-xseq = zeros(n, kmax); 
-btseq = zeros(1, kmax);
+xseq = zeros(n, min(kmax, 500)); 
+btseq = zeros(1, min(kmax, 500));
 
 % OUTER LOOP
 while (gradfk_norm > tolgrad) && (k < kmax)
