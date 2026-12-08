@@ -105,8 +105,9 @@ while (gradfk_norm > tolgrad) && (k < kmax)
     % Compute new search direction
     pk = -gradfk + betak * pk;
 
-    % Restart to steepest descent if conjugate direction is not a descent direction
-    if gradfk' * pk >= 0
+    % Restart to steepest descent if conjugate direction is not a descent
+    % direction (due to Inexact Line Search + )
+    if gradfk' * pk >= 0 %[restart method suggested by 'Nocedal & Wright 2nd edition', pag.122-125 (eq 5.45) --> beta = max{0,beta} = 0 if beta<0]
         pk = -gradfk;
     end
 
