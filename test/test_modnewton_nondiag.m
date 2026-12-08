@@ -2,7 +2,7 @@
 % EXACT DERIVATIVES w/ x0 = - ones(n)
 
 clear; clc;
-addpath("src/") % recall functions
+addpath("../src") % recall functions
 
 dimensions = [2, 10^3, 10^5]; %dimensions to test
 kmax_values = [100, 100, 100]; % iteration limits

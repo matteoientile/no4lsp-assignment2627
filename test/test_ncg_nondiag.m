@@ -2,7 +2,7 @@
 % EXACT DERIVATIVES w/ x0 = -ones(n, 1)
 
 clear; clc;
-addpath('src'); % access the MATLAB functions inside src
+addpath('../src'); % access the MATLAB functions inside src
 
 dimensions = [2, 10^3, 10^5]; % dimensions required by the assignment
 kmax_values = [500, 5000, 10000]; % maximum iterations for each dimension
@@ -26,6 +26,7 @@ exp_rates = NaN(nTests, 1);
 elapsed_times = zeros(nTests, 1);
 status = strings(nTests, 1);
 x_hat_ncg = cell(nTests, 1);
+q_history = cell(nTests, 1); % store full sequence of convergence rate estimates
 
 for t = 1:nTests
     n = dimensions(t);
@@ -50,18 +51,21 @@ for t = 1:nTests
     x_hat_ncg{t} = xk;
 
     % Compute experimental order of convergence
-    X_all = [x0, xseq];
-    if size(X_all, 2) >= 4
-        qseq = expconv_xk(X_all(:, end-3:end));
+    % Compute experimental order of convergence (RAM-safe at n = 1e5)
+    if k >= 3
+        enorms = zeros(1, k);
+        enorms(1) = norm(xseq(:, 1) - x0);
+        for j = 2:k
+            enorms(j) = norm(xseq(:, j) - xseq(:, j - 1));
+        end
+
+        ratios = enorms(2:end) ./ enorms(1:end-1);
+        qseq = log(ratios(2:end)) ./ log(ratios(1:end-1));
+        q_history{t} = qseq;
+
         q_valid = qseq(isfinite(qseq) & isreal(qseq));
         if ~isempty(q_valid)
             exp_rates(t) = q_valid(end);
-        else
-            qseq_full = expconv_xk(X_all);
-            q_valid = qseq_full(isfinite(qseq_full) & isreal(qseq_full));
-            if ~isempty(q_valid)
-                exp_rates(t) = q_valid(end);
-            end
         end
     end
 
@@ -121,3 +125,12 @@ for t = 1:nTests
         warning('The method did not reach the gradient tolerance for n = %d (%s)', n, status(t));
     end
 end
+
+%% ABOUT CONVERGENCE RATE
+
+% Plot how "q" oscillates
+plot(1:length(q_history{1}), q_history{1})
+hold on
+plot(1:length(q_history{2}), q_history{2})
+hold on
+plot(1:length(q_history{3}), q_history{3})
