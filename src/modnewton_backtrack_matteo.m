@@ -1,4 +1,4 @@
-function [xk, fk, gradfk_norm, k, xseq, btseq] = modnewton_backtrack(x0, f, gradf, Hessf, kmax, tolgrad, c1, rho, btmax, bkmax, beta)
+function [xk, fk, gradfk_norm, k, xseq, btseq] = modnewton_backtrack_matteo(x0, f, gradf, Hessf, kmax, tolgrad, c1, rho, btmax, bkmax, beta)
 % MODIFIED NEWTON METHOD w/ BACKTRACKING
 
 % INPUT ARGS:

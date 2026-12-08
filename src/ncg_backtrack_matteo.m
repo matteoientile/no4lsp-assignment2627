@@ -1,4 +1,4 @@
-function [xk, fk, gradfk_norm, k, xseq, btseq] = ncg_backtrack(x0, f, gradf, kmax, tolgrad, c1, rho, btmax, type, alpha0)
+function [xk, fk, gradfk_norm, k, xseq, btseq] = ncg_backtrack_matteo(x0, f, gradf, kmax, tolgrad, c1, rho, btmax, type, alpha0)
 % NON-LINEAR CONJUGATE GRADIENT METHOD with Armijo + Backtracking
 % Implements both Polak-Ribiere (PR) and Fletcher-Revees (FR) variants.
 
