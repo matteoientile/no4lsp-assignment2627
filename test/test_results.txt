@@ -1,0 +1,183 @@
+NUMERICAL OPTIMIZATION - TEST RESULTS
+Exact derivatives and suggested starting points
+p = 4 for Appendix A.2
+A run is marked as converged only when ||grad f|| <= tolgrad
+
+============================================================
+DIAGONAL FUNCTION - Appendix A.2
+============================================================
+
+--- NONLINEAR CONJUGATE GRADIENT (FR) ---
+
+Dimension: n = 2
+Gradient tolerance: 1.00e-06
+Maximum iterations: 500
+Initial f(x): 2.334486293
+Final f(x): -1.85084410156
+Final gradient norm: 7.06253e-07
+Iterations: 34 / 500
+Backtracking reductions: 33
+Rate of convergence q: 0.327355
+Elapsed time: 0.0099 s
+Status: Gradient tolerance satisfied
+Final point: [-1.16382570; 0.53474444]
+
+Dimension: n = 1000
+Gradient tolerance: 2.00e-05
+Maximum iterations: 5000
+Initial f(x): 230920.8581
+Final f(x): -428.311464439
+Final gradient norm: 2.83482e-05
+Iterations: 867 / 5000
+Backtracking reductions: 9771
+Rate of convergence q: -1.33371
+Elapsed time: 0.2226 s
+Status: Stopped because the direction is not a descent direction
+Rate note: Estimate from a run that did not reach the gradient tolerance
+
+Dimension: n = 100000
+Gradient tolerance: 1.00e-02
+Maximum iterations: 10000
+Initial f(x): 2298595603
+Final f(x): -41444.6636203
+Final gradient norm: 9.89806e-03
+Iterations: 7885 / 10000
+Backtracking reductions: 146282
+Rate of convergence q: -0.994133
+Elapsed time: 74.4115 s
+Status: Gradient tolerance satisfied
+
+--- MODIFIED NEWTON ---
+
+Dimension: n = 2
+Gradient tolerance: 1.00e-06
+Maximum iterations: 100
+Hessian correction beta: 1.00e+00
+Initial f(x): 2.334486293
+Final f(x): -1.85084410156
+Final gradient norm: 6.19211e-08
+Iterations: 3 / 100
+Backtracking reductions: 0
+Rate of convergence q: 1.88882
+Elapsed time: 0.0097 s
+Status: Gradient tolerance satisfied
+Final point: [-1.16382554; 0.53474422]
+
+Dimension: n = 1000
+Gradient tolerance: 1.00e-06
+Maximum iterations: 100
+Hessian correction beta: 1.00e-03
+Initial f(x): 230920.8581
+Final f(x): -428.311464439
+Final gradient norm: 3.84525e-08
+Iterations: 5 / 100
+Backtracking reductions: 0
+Rate of convergence q: 1.80389
+Elapsed time: 0.0060 s
+Status: Gradient tolerance satisfied
+
+Dimension: n = 100000
+Gradient tolerance: 1.00e-06
+Maximum iterations: 100
+Hessian correction beta: 1.00e-03
+Initial f(x): 2298595603
+Final f(x): -41444.6636203
+Final gradient norm: 3.84525e-08
+Iterations: 5 / 100
+Backtracking reductions: 0
+Rate of convergence q: 0.919265
+Elapsed time: 0.0180 s
+Status: Gradient tolerance satisfied
+
+============================================================
+NON-DIAGONAL FUNCTION - Problem 79
+============================================================
+
+--- NONLINEAR CONJUGATE GRADIENT (PR) ---
+
+Dimension: n = 2
+Gradient tolerance: 1.00e-06
+Maximum iterations: 500
+Initial f(x): 0.61
+Final f(x): 0.0090135660187
+Final gradient norm: 4.93548e-01
+Iterations: 3 / 500
+Backtracking reductions: 10
+Rate of convergence q: -2.14605
+Elapsed time: 0.0045 s
+Status: Stopped because the direction is not a descent direction
+Rate note: Estimate from a run that did not reach the gradient tolerance
+Final point: [-0.63101596; -0.53355907]
+
+Dimension: n = 1000
+Gradient tolerance: 1.00e-06
+Maximum iterations: 5000
+Initial f(x): 404.8
+Final f(x): 14.6523748056
+Final gradient norm: 2.10835e+01
+Iterations: 13 / 5000
+Backtracking reductions: 54
+Rate of convergence q: -0.626979
+Elapsed time: 0.0083 s
+Status: Stopped because the direction is not a descent direction
+Rate note: Estimate from a run that did not reach the gradient tolerance
+
+Dimension: n = 100000
+Gradient tolerance: 1.00e-06
+Maximum iterations: 10000
+Initial f(x): 40499.8
+Final f(x): 36008.8441479
+Final gradient norm: 6.00530e+02
+Iterations: 2 / 10000
+Backtracking reductions: 2
+Rate of convergence q: NaN
+Elapsed time: 0.0111 s
+Status: Stopped because the direction is not a descent direction
+Rate note: Fewer than three accepted steps
+
+--- MODIFIED NEWTON ---
+
+Dimension: n = 2
+Gradient tolerance: 1.00e-06
+Maximum iterations: 100
+Hessian correction beta: 1.00e-03
+Initial f(x): 0.61
+Final f(x): 8.87302200772e-18
+Final gradient norm: 7.01361e-09
+Iterations: 3 / 100
+Backtracking reductions: 0
+Rate of convergence q: 2.01742
+Elapsed time: 0.0095 s
+Status: Gradient tolerance satisfied
+Final point: [-0.68545389; -0.55167319]
+
+Dimension: n = 1000
+Gradient tolerance: 1.00e-06
+Maximum iterations: 100
+Hessian correction beta: 1.00e-03
+Initial f(x): 404.8
+Final f(x): 1.27295900756e-24
+Final gradient norm: 1.01633e-12
+Iterations: 6 / 100
+Backtracking reductions: 0
+Rate of convergence q: 1.98553
+Elapsed time: 0.0066 s
+Status: Gradient tolerance satisfied
+
+Dimension: n = 100000
+Gradient tolerance: 1.00e-06
+Maximum iterations: 100
+Hessian correction beta: 1.00e-03
+Initial f(x): 40499.8
+Final f(x): 2.19296762412e-23
+Final gradient norm: 4.17766e-12
+Iterations: 6 / 100
+Backtracking reductions: 0
+Rate of convergence q: 2.00172
+Elapsed time: 0.1164 s
+Status: Gradient tolerance satisfied
+
+============================================================
+TOTAL RUNS: 12
+GRADIENT TOLERANCE SATISFIED: 8
+OTHER STOPPING REASONS: 4

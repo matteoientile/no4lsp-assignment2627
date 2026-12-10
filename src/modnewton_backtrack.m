@@ -1,147 +1,175 @@
-function [xk, fk, gradfk_norm, k, xseq, btseq, q_exp, q_note] = ...
+function [xk, fk, gradfk_norm, k, xseq, btseq, q_exp, q_note, flag] = ...
     modnewton_backtrack(x0, f, gradf, Hessf, kmax, tolgrad, c1, rho, btmax, bkmax, beta)
-% Modified Newton method with Armijo Backtracking
-% Hessian correction to ensure a positive definite Newton system
+% Modified Newton method with Armijo backtracking
+% Hessian correction Bk = Hk + tauk * I
 
-if nargin < 11 || isempty(beta)
-    beta = 1e-3;  % default threshold for the Hessian correction
+% Input check
+if beta <= 0
+    error('Choose beta > 0')
 end
 
-k = 0;  % number of completed iterations
-xk = x0(:);  % initial point as a column vector
-n = numel(xk);  % problem dimension
-alpha0 = 1;   % try the full modified Newton step first
-fk = f(xk);  % initial function value
-gradfk = gradf(xk);  % initial gradient
-gradfk_norm = norm(gradfk);  % gradient norm for the stopping criterion
+% Initialization
+xk = x0(:);  % starting point as a column vector
+n = length(xk);  % number of variables
+fk = f(xk);
+gradfk = gradf(xk);
+gradfk_norm = norm(gradfk);
+alpha0 = 1;  % try the full modified Newton step first
+identity = speye(n);  % sparse identity for the Hessian correction
+k = 0;
+flag = "Maximum number of iterations reached";
 
-% xseq stores accepted iterates (excluding x0) for the 2-D plot and is empty otherwise
-if n == 2
-    xseq = zeros(n, kmax);
-else
-    xseq = [];
+% Trajectory storage (Point 6)
+xseq = [];  % empty unless the problem is two-dimensional
+
+if n == 2  % save accepted iterates only for n = 2, excluding x0
+    xseq = zeros(n, kmax);  % column j will contain x^(j)
 end
-btseq = zeros(1, kmax);
-sparse_problem = false;
-q_exp = NaN;
-step_norms = nan(1, 3);  % oldest to newest, including the step from x0
 
-% Stop when the gradient norm meets the tolerance or kmax steps are accepted
+btseq = zeros(1, kmax);  % backtracking reductions at each iteration
+stepseq = zeros(1, kmax);  % step norms for the convergence estimate
+
+% Outer iteration - Modified Newton
 while gradfk_norm > tolgrad && k < kmax
+
+    % Evaluate the Hessian and extract its diagonal
     Hk = Hessf(xk);
-    diagH = full(diag(Hk));  % diagonal entries of the Hessian
-    min_diag = min(diagH);  % smallest diagonal entry of the Hessian
+    diagH = full(diag(Hk));  % store only the diagonal entries as a full vector
+    min_diag = min(diagH);
+
+    % Initial shift based on the diagonal entries
     if min_diag > 0
-        tauk = 0;  % no initial shift if all diagonal entries are positive
+        tauk = 0;
     else
-        tauk = beta - min_diag;  % initial spectral shift to make the diagonal positive
+        tauk = beta - min_diag;
     end
 
-    diagonal_H = isdiag(Hk);
-    if k == 0
-        % The first Hessian identifies the test problem and its reporting convention
-        sparse_problem = ~diagonal_H;
-    end
-    if diagonal_H
-        % Bk is diagonal: ./ solves Bk*pk = -gradfk in O(n)
-        pk = -gradfk ./ (diagH + tauk); % modified Newton direction, computed component-wise
+    % Compute the modified Newton direction
+    if isdiag(Hk)
+
+        % Diagonal Hessian (Point 2)
+        pk = -gradfk ./ (diagH + tauk);  % solve the diagonal system component-wise
+
     else
 
-        % For a symmetric Hessian, positive diagonal entries alone do not ensure positive definiteness
-        chol_flag = 1; % check positive definiteness through Cholesky
-        for attempt = 1:bkmax
-            [R, chol_flag] = chol(Hk + tauk * speye(n)); % modified Hessian Bk = Hk + tauk*I
+        % Non-diagonal Hessian (Point 1)
+        bk = 0;  % number of Cholesky attempts
+        cholesky_satisfied = false;  % no successful factorization yet
+
+        % Try different corrections until Cholesky succeeds
+        while cholesky_satisfied == false && bk < bkmax
+
+            % Build the corrected Hessian with the current shift
+            Bk = Hk + tauk * identity;
+
+            % Attempt the Cholesky factorization
+            [R, chol_flag] = chol(Bk);
+            bk = bk + 1;
+
+            % A zero flag means that the factorization succeeded
             if chol_flag == 0
-                pk = -(R \ (R' \ gradfk));  % solve using Bk = R'*R
-                break
+                cholesky_satisfied = true;  % the factors satisfy Bk = R' * R
+            else
+                cholesky_satisfied = false;
+
+                % Increase the shift only if another attempt is available
+                if bk < bkmax
+                    tauk = max(2 * tauk, beta);
+                end
             end
-            tauk = max(2 * tauk, beta);  % increase the shift if Cholesky fails
         end
-        if chol_flag ~= 0
-            fprintf('Modified Newton stopped at iteration %d: Cholesky failed\n', k);
-            break
+
+        % Stop if no acceptable correction was found
+        if cholesky_satisfied == false
+            flag = "Stopped because the Hessian correction failed";
+            break  % stop the outer Modified Newton iteration
         end
+
+        % Solve Bk * pk = -gradfk using the Cholesky factors
+        y = R' \ (-gradfk);  % solve the lower triangular system
+        pk = R \ y;  % solve the upper triangular system
     end
 
-    gradfk_pk = gradfk' * pk;  % directional derivative, negative for descent
-    alphak = alpha0;  % first attempt: full Newton step
-    armijo_satisfied = false;
-    last_trial = btmax;
-    if sparse_problem
-        last_trial = btmax - 1;  % Problem 79 tests j < btmax, Appendix A.2 tests j <= btmax
-    end
-    j = 0;
-    while j <= last_trial && alphak > 1e-12
-        x_trial = xk + alphak * pk;
-        fk_new = f(x_trial);
-
-        if fk_new <= fk + c1 * alphak * gradfk_pk % Armijo sufficient decrease
-            armijo_satisfied = true;
-            break
-        end
-        if j == last_trial
-            break
-        end
-        alphak = rho * alphak;
-        j = j + 1;
-    end
-    if ~armijo_satisfied
-        fprintf('Backtracking stopped at iteration %d (alpha = %.3e, reductions = %d, gTp = %.3e)\n', ...
-            k, alphak, j, gradfk_pk);
+    % Check that the current direction is a descent direction
+    gradfk_pk = gradfk' * pk;
+    if gradfk_pk >= 0
+        flag = "Stopped because the direction is not a descent direction";
         break
     end
 
-    % Measure the displacement between the actual floating-point iterates
-    if sparse_problem
-        % Problem 79 uses the same column norm as expconv_ek
-        step_norm = vecnorm(x_trial - xk, 2, 1);
+    % Initial trial point
+    alphak = alpha0;
+    bt = 0;  % no backtracking reductions yet
+    xnew = xk + alphak * pk;
+    fnew = f(xnew);
+
+    % Check the Armijo condition
+    if fnew <= fk + c1 * alphak * gradfk_pk
+        armijo_satisfied = true;
     else
-        step_norm = norm(x_trial - xk);
+        armijo_satisfied = false;
     end
-    step_norms = [step_norms(2:3), step_norm];
-    if sparse_problem && k >= 2
-        % Retain the last finite estimate, as in the Problem 79 tests
-        ratios = step_norms(2:3) ./ step_norms(1:2);
-        q_trial = log(ratios(2)) / log(ratios(1));
-        if isfinite(q_trial)
-            q_exp = q_trial;
+
+    % Backtracking
+    while armijo_satisfied == false && bt < btmax
+        alphak = rho * alphak;  % shorten the step without changing the direction
+        bt = bt + 1;
+        xnew = xk + alphak * pk;
+        fnew = f(xnew);
+
+        % Check Armijo at the new trial point
+        if fnew <= fk + c1 * alphak * gradfk_pk
+            armijo_satisfied = true;
+        else
+            armijo_satisfied = false;
         end
     end
-    xk = x_trial;
-    fk = fk_new;  % function value already computed during line search
-    gradfk = gradf(xk);  % gradient at the new iterate
-    gradfk_norm = norm(gradfk);  % update the stopping criterion
 
-    k = k + 1;  % count the accepted iteration
-    btseq(k) = j;  % counts reductions for accepted step k
+    % Stop if backtracking did not find an acceptable step
+    if armijo_satisfied == false
+        flag = "Stopped because backtracking did not satisfy Armijo";
+        break
+    end
 
+    % Check for stagnation before accepting the new point
+    step_norm = norm(xnew - xk);
+    if step_norm == 0
+        flag = "Stopped because the iterate did not change";
+        break
+    end
+
+    % Accept the new point and update the gradient
+    xk = xnew;
+    fk = fnew;
+    gradfk = gradf(xk);
+    gradfk_norm = norm(gradfk);
+
+    % Store data for the accepted iteration
+    k = k + 1;
+    btseq(k) = bt;  % number of backtracking reductions
+    stepseq(k) = step_norm;
+
+    % Store the trajectory (Point 6)
     if n == 2
-        xseq(:, k) = xk;
+        xseq(:, k) = xk;  % column k contains the accepted iterate
     end
-end
-btseq = btseq(1:k);
-if n == 2
-    xseq = xseq(:, 1:k);
 end
 
-% q = log(s3/s2) / log(s2/s1), where s1, s2, s3 are accepted step norms
-q_note = "";
-if k < 3
-    q_note = "fewer than three accepted steps";
-elseif sparse_problem
-    if isnan(q_exp)
-        q_note = "no finite order estimate from the accepted steps";
-    end
-elseif any(~isfinite(step_norms))
-    q_note = "a step norm is not finite";
-elseif any(step_norms == 0)
-    q_note = "a step norm is zero";
-else
-    log_ratios = diff(log(step_norms));  % Appendix A.2 uses log(b) - log(a) to avoid overflow in b/a
-    if log_ratios(1) == 0
-        q_note = "the first two step norms have equal logarithms";
-    else
-        q_exp = log_ratios(2) / log_ratios(1);
-    end
+% Remove the preallocated entries that have not been used
+btseq = btseq(1:k);  % keep one entry for each accepted step
+if n == 2
+    xseq = xseq(:, 1:k);  % keep only the accepted points
+end
+
+% Final stopping status
+if gradfk_norm <= tolgrad
+    flag = "Gradient tolerance satisfied";
+end
+
+% Experimental order from the last three accepted step norms
+[q_exp, q_note] = rate_of_convergence(stepseq(1:k));
+
+if gradfk_norm > tolgrad && isfinite(q_exp)
+    q_note = "Estimate from a run that did not reach the gradient tolerance";
 end
 end
