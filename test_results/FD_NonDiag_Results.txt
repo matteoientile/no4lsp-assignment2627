@@ -1,0 +1,623 @@
+FINITE DIFFERENCES - PROBLEM 79 (q = 8, SPARSE NON-DIAGONAL HESSIAN)
+Starting points: x0 = -ones(n, 1)
+Candidate steps: 1e-4, 1e-8, 1e-12
+Convergence checked also with the exact gradient
+
+============================================================
+Dimension: n = 2
+============================================================
+
+--- MODIFIED NEWTON: exact gradient, FD Hessian ---
+
+Method: Modified Newton | gradient: true | Hessian: FD
+hHess: 1e-04
+Final f(x): 3.29394326933e-18
+Solver gradient norm: 4.26961e-09
+Exact gradient norm:  4.26961e-09
+Iterations: 3 / 100
+Backtracking reductions: 0
+Rate of convergence q: 2.01975
+Elapsed time: 0.0168 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 1
+
+Method: Modified Newton | gradient: true | Hessian: FD
+hHess: 1e-08
+Final f(x): 8.89357836279e-18
+Solver gradient norm: 7.02176e-09
+Exact gradient norm:  7.02176e-09
+Iterations: 3 / 100
+Backtracking reductions: 0
+Rate of convergence q: 2.01742
+Elapsed time: 0.0017 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 1
+
+Method: Modified Newton | gradient: true | Hessian: FD
+hHess: 1e-12
+Final f(x): 8.56571669094e-16
+Solver gradient norm: 1.27972e-07
+Exact gradient norm:  1.27972e-07
+Iterations: 3 / 100
+Backtracking reductions: 0
+Rate of convergence q: 2.02829
+Elapsed time: 0.0015 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 1
+
+--- MODIFIED NEWTON: FD gradient, FD Hessian ---
+
+Method: Modified Newton | gradient: FD | Hessian: FD
+hGrad: 1e-04
+hHess: 1e-04
+Final f(x): 1.33295517346e-07
+Solver gradient norm: 2.28083e-08
+Exact gradient norm:  8.72565e-04
+Iterations: 3 / 100
+Backtracking reductions: 0
+Rate of convergence q: 2.01424
+Elapsed time: 0.0056 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 0
+
+Method: Modified Newton | gradient: FD | Hessian: FD
+hGrad: 1e-08
+hHess: 1e-04
+Final f(x): 1.70733678958e-15
+Solver gradient norm: 1.13500e-08
+Exact gradient norm:  9.85262e-08
+Iterations: 3 / 100
+Backtracking reductions: 0
+Rate of convergence q: 2.01653
+Elapsed time: 0.0027 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 1
+
+Method: Modified Newton | gradient: FD | Hessian: FD
+hGrad: 1e-12
+hHess: 1e-04
+Final f(x): 8.58717585209e-18
+Solver gradient norm: 1.44822e-08
+Exact gradient norm:  1.44838e-08
+Iterations: 3 / 100
+Backtracking reductions: 0
+Rate of convergence q: 2.01174
+Elapsed time: 0.0019 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 1
+
+Method: Modified Newton | gradient: FD | Hessian: FD
+hGrad: 1e-04
+hHess: 1e-08
+Final f(x): 1.33293097402e-07
+Solver gradient norm: 2.52776e-08
+Exact gradient norm:  8.72553e-04
+Iterations: 5 / 100
+Backtracking reductions: 2
+Rate of convergence q: 3.39643
+Elapsed time: 0.0036 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 0
+
+Method: Modified Newton | gradient: FD | Hessian: FD
+hGrad: 1e-08
+hHess: 1e-08
+Final f(x): 1.33293393087e-15
+Solver gradient norm: 2.09532e-12
+Exact gradient norm:  8.72538e-08
+Iterations: 5 / 100
+Backtracking reductions: 2
+Rate of convergence q: 2.21424
+Elapsed time: 0.0062 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 1
+
+Method: Modified Newton | gradient: FD | Hessian: FD
+hGrad: 1e-12
+hHess: 1e-08
+Final f(x): 1.71755389058e-20
+Solver gradient norm: 3.09048e-10
+Exact gradient norm:  3.17765e-10
+Iterations: 5 / 100
+Backtracking reductions: 2
+Rate of convergence q: 2.15778
+Elapsed time: 0.0039 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 1
+
+Method: Modified Newton | gradient: FD | Hessian: FD
+hGrad: 1e-04
+hHess: 1e-12
+Final f(x): 7.32223854272e-07
+Solver gradient norm: 1.59397e-03
+Exact gradient norm:  2.20489e-03
+Iterations: 64 / 100
+Backtracking reductions: 354
+Rate of convergence q: 10.5806
+Elapsed time: 0.0522 s
+Status: Stopped because backtracking did not satisfy Armijo
+Gradient check passed: 0
+Rate note: Estimate from a run that did not reach the gradient tolerance
+
+Method: Modified Newton | gradient: FD | Hessian: FD
+hGrad: 1e-08
+hHess: 1e-12
+Final f(x): 1.14769964963e-14
+Solver gradient norm: 7.24720e-07
+Exact gradient norm:  7.05172e-07
+Iterations: 67 / 100
+Backtracking reductions: 366
+Rate of convergence q: 2.13011
+Elapsed time: 0.0229 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 1
+
+Method: Modified Newton | gradient: FD | Hessian: FD
+hGrad: 1e-12
+hHess: 1e-12
+Final f(x): 3.23003991566e-16
+Solver gradient norm: 9.79687e-08
+Exact gradient norm:  9.79667e-08
+Iterations: 44 / 100
+Backtracking reductions: 302
+Rate of convergence q: 0.590463
+Elapsed time: 0.0066 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 1
+
+--- NCG-PR: FD gradient ---
+
+Method: NCG-PR | gradient: FD | Hessian: not used
+hGrad: 1e-04
+Final f(x): 5.7587069288e-08
+Solver gradient norm: 1.95731e-03
+Exact gradient norm:  1.49960e-03
+Iterations: 13 / 500
+Backtracking reductions: 47
+Rate of convergence q: 0.889375
+Elapsed time: 0.0062 s
+Status: Stopped because backtracking did not satisfy Armijo
+Gradient check passed: 0
+Rate note: Estimate from a run that did not reach the gradient tolerance
+
+Method: NCG-PR | gradient: FD | Hessian: not used
+hGrad: 1e-08
+Final f(x): 5.45496469041e-15
+Solver gradient norm: 4.13555e-07
+Exact gradient norm:  4.09402e-07
+Iterations: 28 / 500
+Backtracking reductions: 100
+Rate of convergence q: 0.787711
+Elapsed time: 0.0025 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 1
+
+Method: NCG-PR | gradient: FD | Hessian: not used
+hGrad: 1e-12
+Final f(x): 3.3187012989e-14
+Solver gradient norm: 6.74349e-07
+Exact gradient norm:  6.74468e-07
+Iterations: 28 / 500
+Backtracking reductions: 96
+Rate of convergence q: 0.157169
+Elapsed time: 0.0029 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 1
+
+============================================================
+Dimension: n = 1000
+============================================================
+
+--- MODIFIED NEWTON: exact gradient, FD Hessian ---
+
+Method: Modified Newton | gradient: true | Hessian: FD
+hHess: 1e-04
+Final f(x): 1.53618144472e-19
+Solver gradient norm: 3.45761e-10
+Exact gradient norm:  3.45761e-10
+Iterations: 6 / 100
+Backtracking reductions: 0
+Rate of convergence q: 2.1546
+Elapsed time: 0.0129 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 1
+
+Method: Modified Newton | gradient: true | Hessian: FD
+hHess: 1e-08
+Final f(x): 4.89241021847e-24
+Solver gradient norm: 2.68713e-12
+Exact gradient norm:  2.68713e-12
+Iterations: 6 / 100
+Backtracking reductions: 0
+Rate of convergence q: 1.98533
+Elapsed time: 0.0149 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 1
+
+Method: Modified Newton | gradient: true | Hessian: FD
+hHess: 1e-12
+Final f(x): 1.05607834076e-15
+Solver gradient norm: 8.78315e-08
+Exact gradient norm:  8.78315e-08
+Iterations: 6 / 100
+Backtracking reductions: 0
+Rate of convergence q: 1.53694
+Elapsed time: 0.0031 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 1
+
+--- MODIFIED NEWTON: FD gradient, FD Hessian ---
+
+Method: Modified Newton | gradient: FD | Hessian: FD
+hGrad: 1e-04
+hHess: 1e-04
+Final f(x): 0.00103172401326
+Solver gradient norm: 2.20923e-09
+Exact gradient norm:  2.87471e-02
+Iterations: 6 / 100
+Backtracking reductions: 0
+Rate of convergence q: 1.82318
+Elapsed time: 0.0103 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 0
+
+Method: Modified Newton | gradient: FD | Hessian: FD
+hGrad: 1e-08
+hHess: 1e-04
+Final f(x): 1.0333450249e-11
+Solver gradient norm: 7.81514e-10
+Exact gradient norm:  2.87489e-06
+Iterations: 6 / 100
+Backtracking reductions: 0
+Rate of convergence q: 1.90672
+Elapsed time: 0.0062 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 0
+
+Method: Modified Newton | gradient: FD | Hessian: FD
+hGrad: 1e-12
+hHess: 1e-04
+Final f(x): 1.07582890434e-17
+Solver gradient norm: 8.75449e-09
+Exact gradient norm:  8.76738e-09
+Iterations: 6 / 100
+Backtracking reductions: 0
+Rate of convergence q: 1.8889
+Elapsed time: 0.0051 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 1
+
+Method: Modified Newton | gradient: FD | Hessian: FD
+hGrad: 1e-04
+hHess: 1e-08
+Final f(x): 22.9406586659
+Solver gradient norm: 4.10830e+00
+Exact gradient norm:  4.08279e+00
+Iterations: 100 / 100
+Backtracking reductions: 17
+Rate of convergence q: 2.63545
+Elapsed time: 0.0606 s
+Status: Maximum number of iterations reached
+Gradient check passed: 0
+Rate note: Estimate from a run that did not reach the gradient tolerance
+
+Method: Modified Newton | gradient: FD | Hessian: FD
+hGrad: 1e-08
+hHess: 1e-08
+Final f(x): 4.28474033482
+Solver gradient norm: 3.80989e+00
+Exact gradient norm:  3.80989e+00
+Iterations: 100 / 100
+Backtracking reductions: 25
+Rate of convergence q: -1.72804
+Elapsed time: 0.0425 s
+Status: Maximum number of iterations reached
+Gradient check passed: 0
+Rate note: Estimate from a run that did not reach the gradient tolerance
+
+Method: Modified Newton | gradient: FD | Hessian: FD
+hGrad: 1e-12
+hHess: 1e-08
+Final f(x): 21.9951501929
+Solver gradient norm: 4.14758e+00
+Exact gradient norm:  4.14747e+00
+Iterations: 100 / 100
+Backtracking reductions: 18
+Rate of convergence q: -0.208927
+Elapsed time: 0.0388 s
+Status: Maximum number of iterations reached
+Gradient check passed: 0
+Rate note: Estimate from a run that did not reach the gradient tolerance
+
+Method: Modified Newton | gradient: FD | Hessian: FD
+hGrad: 1e-04
+hHess: 1e-12
+Final f(x): 404.304346273
+Solver gradient norm: 8.44582e+00
+Exact gradient norm:  8.42963e+00
+Iterations: 100 / 100
+Backtracking reductions: 78
+Rate of convergence q: -15.2978
+Elapsed time: 0.0188 s
+Status: Maximum number of iterations reached
+Gradient check passed: 0
+Rate note: Estimate from a run that did not reach the gradient tolerance
+
+Method: Modified Newton | gradient: FD | Hessian: FD
+hGrad: 1e-08
+hHess: 1e-12
+Final f(x): 404.212457134
+Solver gradient norm: 8.47749e+00
+Exact gradient norm:  8.47749e+00
+Iterations: 100 / 100
+Backtracking reductions: 65
+Rate of convergence q: -0.595106
+Elapsed time: 0.0195 s
+Status: Maximum number of iterations reached
+Gradient check passed: 0
+Rate note: Estimate from a run that did not reach the gradient tolerance
+
+Method: Modified Newton | gradient: FD | Hessian: FD
+hGrad: 1e-12
+hHess: 1e-12
+Final f(x): 404.25329599
+Solver gradient norm: 8.05706e+00
+Exact gradient norm:  8.05672e+00
+Iterations: 100 / 100
+Backtracking reductions: 65
+Rate of convergence q: -0.998661
+Elapsed time: 0.0190 s
+Status: Maximum number of iterations reached
+Gradient check passed: 0
+Rate note: Estimate from a run that did not reach the gradient tolerance
+
+--- NCG-PR: FD gradient ---
+
+Method: NCG-PR | gradient: FD | Hessian: not used
+hGrad: 1e-04
+Final f(x): 0.000848666216977
+Solver gradient norm: 2.35221e-02
+Exact gradient norm:  3.38850e-02
+Iterations: 82 / 5000
+Backtracking reductions: 344
+Rate of convergence q: 0.613481
+Elapsed time: 0.0059 s
+Status: Stopped because backtracking did not satisfy Armijo
+Gradient check passed: 0
+Rate note: Estimate from a run that did not reach the gradient tolerance
+
+Method: NCG-PR | gradient: FD | Hessian: not used
+hGrad: 1e-08
+Final f(x): 1.02020452297e-11
+Solver gradient norm: 8.58768e-07
+Exact gradient norm:  2.89799e-06
+Iterations: 162 / 5000
+Backtracking reductions: 755
+Rate of convergence q: -0.333682
+Elapsed time: 0.0088 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 0
+
+Method: NCG-PR | gradient: FD | Hessian: not used
+hGrad: 1e-12
+Final f(x): 3.57858608294e-13
+Solver gradient norm: 7.79773e-07
+Exact gradient norm:  7.79665e-07
+Iterations: 150 / 5000
+Backtracking reductions: 657
+Rate of convergence q: -1.04189
+Elapsed time: 0.0067 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 1
+
+============================================================
+Dimension: n = 100000
+============================================================
+
+--- MODIFIED NEWTON: exact gradient, FD Hessian ---
+
+Method: Modified Newton | gradient: true | Hessian: FD
+hHess: 1e-04
+Final f(x): 8.55608195613e-18
+Solver gradient norm: 2.61562e-09
+Exact gradient norm:  2.61562e-09
+Iterations: 6 / 100
+Backtracking reductions: 0
+Rate of convergence q: 2.21398
+Elapsed time: 0.1241 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 1
+
+Method: Modified Newton | gradient: true | Hessian: FD
+hHess: 1e-08
+Final f(x): 6.54700409246e-22
+Solver gradient norm: 2.25176e-11
+Exact gradient norm:  2.25176e-11
+Iterations: 6 / 100
+Backtracking reductions: 0
+Rate of convergence q: 2.00111
+Elapsed time: 0.1024 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 1
+
+Method: Modified Newton | gradient: true | Hessian: FD
+hHess: 1e-12
+Final f(x): 1.06480830119e-19
+Solver gradient norm: 8.54742e-10
+Exact gradient norm:  8.54742e-10
+Iterations: 7 / 100
+Backtracking reductions: 0
+Rate of convergence q: 1.18695
+Elapsed time: 0.1120 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 1
+
+--- MODIFIED NEWTON: FD gradient, FD Hessian ---
+
+Method: Modified Newton | gradient: FD | Hessian: FD
+hGrad: 1e-04
+hHess: 1e-04
+Final f(x): 0.103342318473
+Solver gradient norm: 2.08490e-08
+Exact gradient norm:  2.87737e-01
+Iterations: 6 / 100
+Backtracking reductions: 0
+Rate of convergence q: 1.82716
+Elapsed time: 0.0924 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 0
+
+Method: Modified Newton | gradient: FD | Hessian: FD
+hGrad: 1e-08
+hHess: 1e-04
+Final f(x): 1.03502931259e-09
+Solver gradient norm: 7.24265e-09
+Exact gradient norm:  2.87754e-05
+Iterations: 6 / 100
+Backtracking reductions: 0
+Rate of convergence q: 1.91521
+Elapsed time: 0.0902 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 0
+
+Method: Modified Newton | gradient: FD | Hessian: FD
+hGrad: 1e-12
+hHess: 1e-04
+Final f(x): 2.94161250354e-16
+Solver gradient norm: 7.29431e-08
+Exact gradient norm:  7.31687e-08
+Iterations: 6 / 100
+Backtracking reductions: 0
+Rate of convergence q: 1.93864
+Elapsed time: 0.0906 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 1
+
+Method: Modified Newton | gradient: FD | Hessian: FD
+hGrad: 1e-04
+hHess: 1e-08
+Final f(x): 7386.23390219
+Solver gradient norm: 6.07744e+01
+Exact gradient norm:  6.05044e+01
+Iterations: 100 / 100
+Backtracking reductions: 15
+Rate of convergence q: 0.49375
+Elapsed time: 3.2128 s
+Status: Maximum number of iterations reached
+Gradient check passed: 0
+Rate note: Estimate from a run that did not reach the gradient tolerance
+
+Method: Modified Newton | gradient: FD | Hessian: FD
+hGrad: 1e-08
+hHess: 1e-08
+Final f(x): 1745.27299607
+Solver gradient norm: 3.39392e+01
+Exact gradient norm:  3.39391e+01
+Iterations: 100 / 100
+Backtracking reductions: 7
+Rate of convergence q: 0.409628
+Elapsed time: 3.8455 s
+Status: Maximum number of iterations reached
+Gradient check passed: 0
+Rate note: Estimate from a run that did not reach the gradient tolerance
+
+Method: Modified Newton | gradient: FD | Hessian: FD
+hGrad: 1e-12
+hHess: 1e-08
+Final f(x): 12299.588556
+Solver gradient norm: 7.06307e+01
+Exact gradient norm:  7.06929e+01
+Iterations: 100 / 100
+Backtracking reductions: 22
+Rate of convergence q: -1.67544
+Elapsed time: 3.6203 s
+Status: Maximum number of iterations reached
+Gradient check passed: 0
+Rate note: Estimate from a run that did not reach the gradient tolerance
+
+Method: Modified Newton | gradient: FD | Hessian: FD
+hGrad: 1e-04
+hHess: 1e-12
+Final f(x): 40499.304052
+Solver gradient norm: 5.74963e+01
+Exact gradient norm:  5.72596e+01
+Iterations: 100 / 100
+Backtracking reductions: 78
+Rate of convergence q: -1658.71
+Elapsed time: 1.1289 s
+Status: Maximum number of iterations reached
+Gradient check passed: 0
+Rate note: Estimate from a run that did not reach the gradient tolerance
+
+Method: Modified Newton | gradient: FD | Hessian: FD
+hGrad: 1e-08
+hHess: 1e-12
+Final f(x): 40499.2121794
+Solver gradient norm: 5.72667e+01
+Exact gradient norm:  5.72666e+01
+Iterations: 100 / 100
+Backtracking reductions: 65
+Rate of convergence q: -0.584074
+Elapsed time: 1.0951 s
+Status: Maximum number of iterations reached
+Gradient check passed: 0
+Rate note: Estimate from a run that did not reach the gradient tolerance
+
+Method: Modified Newton | gradient: FD | Hessian: FD
+hGrad: 1e-12
+hHess: 1e-12
+Final f(x): 40499.2530417
+Solver gradient norm: 5.71957e+01
+Exact gradient norm:  5.72059e+01
+Iterations: 100 / 100
+Backtracking reductions: 65
+Rate of convergence q: -1.03349
+Elapsed time: 1.0890 s
+Status: Maximum number of iterations reached
+Gradient check passed: 0
+Rate note: Estimate from a run that did not reach the gradient tolerance
+
+--- NCG-PR: FD gradient ---
+
+Method: NCG-PR | gradient: FD | Hessian: not used
+hGrad: 1e-04
+Final f(x): 12.4291343059
+Solver gradient norm: 3.02382e-03
+Exact gradient norm:  2.87554e-01
+Iterations: 435 / 10000
+Backtracking reductions: 1909
+Rate of convergence q: -3.99995
+Elapsed time: 0.4655 s
+Status: Stopped because backtracking did not satisfy Armijo
+Gradient check passed: 0
+Rate note: Estimate from a run that did not reach the gradient tolerance
+
+Method: NCG-PR | gradient: FD | Hessian: not used
+hGrad: 1e-08
+Final f(x): 12.3259200406
+Solver gradient norm: 7.77705e-07
+Exact gradient norm:  2.87571e-05
+Iterations: 372 / 10000
+Backtracking reductions: 1535
+Rate of convergence q: -0.630844
+Elapsed time: 0.3867 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 0
+
+Method: NCG-PR | gradient: FD | Hessian: not used
+hGrad: 1e-12
+Final f(x): 12.3259202207
+Solver gradient norm: 2.70330e-03
+Exact gradient norm:  6.43516e-04
+Iterations: 284 / 10000
+Backtracking reductions: 1537
+Rate of convergence q: 0.179274
+Elapsed time: 0.3101 s
+Status: Stopped because backtracking did not satisfy Armijo
+Gradient check passed: 0
+Rate note: Estimate from a run that did not reach the gradient tolerance
+
+============================================================
+ATTEMPTED RUNS: 45
+RUNS SATISFYING BOTH GRADIENT CHECKS: 20
+NCG with exact gradient is already reported in Point 3.
