@@ -31,12 +31,19 @@ stepseq = zeros(1, kmax);  % step norms for the convergence estimate
 % Outer iteration - Nonlinear Conjugate Gradient
 while gradfk_norm > tolgrad && k < kmax
 
-    % Check that the current direction is a descent direction
+    % Check the descent property and restart if necessary
+    % With inexact Armijo backtracking, FR and PR may generate a
+    % direction that is not a descent direction.
+    % Reference: Nocedal & Wright, Numerical Optimization, 2nd ed.,
+    % Section 5.2, pp. 123-125, Eq. (5.45) PR+
+
     gradfk_pk = gradfk' * pk;
-    if gradfk_pk >= 0
-        flag = "Stopped because the direction is not a descent direction";
-        break
+
+    if gradfk_pk >= 0 
+        pk = -gradfk;  % restart to steepest descent
+        gradfk_pk = gradfk' * pk;  % recompute the slope for Armijo
     end
+
 
     % Initial trial point
     alphak = alpha0;

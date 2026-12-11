@@ -7,6 +7,13 @@ testFolder = fileparts(mfilename('fullpath'));
 projectFolder = fileparts(testFolder);
 sourceFolder = fullfile(projectFolder, 'src');
 
+% Folder for the optimization test results
+resultsFolder = fullfile(projectFolder, 'test_results');
+
+if ~isfolder(resultsFolder)
+    mkdir(resultsFolder);
+end
+
 if isfolder(sourceFolder) == false
     error('Source folder not found: %s', sourceFolder)
 end
@@ -31,10 +38,16 @@ alpha0 = 1;
 bkmax = 50;
 
 % Save the Command Window output in one text file
-resultsFile = fullfile(testFolder, 'test_results.txt');
+
+% Save the Command Window output in the test_results folder
+resultsFile = fullfile(resultsFolder, ...
+    'ncg_modnewton_results.txt');
+
+% Replace the previous results instead of appending to them
 if isfile(resultsFile)
-    delete(resultsFile);  % replace the previous run instead of appending to it
+    delete(resultsFile);
 end
+
 diary(resultsFile);
 diary on
 
