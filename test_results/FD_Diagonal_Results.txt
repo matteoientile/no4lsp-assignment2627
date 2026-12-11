@@ -1,0 +1,150 @@
+FINITE DIFFERENCES - DIAGONAL FUNCTION (p = 4)
+Starting points: x0 = ones(n,1)
+Candidate steps: 1e-4, 1e-8, 1e-12
+Convergence checked also with the exact gradient
+
+============================================================
+Dimension: n = 2
+============================================================
+
+--- MODIFIED NEWTON: exact gradient, FD Hessian ---
+
+Method: Modified Newton | gradient: exact | Hessian: FD
+hHess: 1e-04
+Final f(x): -1.85084410156
+Solver gradient norm: 6.19570e-08
+Exact gradient norm: 6.19570e-08
+Iterations: 3 / 100
+Backtracking reductions: 0
+Rate of convergence q: 1.88882
+Elapsed time: 0.0200 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 1
+
+--- MODIFIED NEWTON: FD gradient, FD Hessian ---
+
+Method: Modified Newton | gradient: FD | Hessian: FD
+hGrad: 1e-04
+hHess: 1e-04
+Final f(x): -1.85084410156
+Solver gradient norm: 6.18453e-08
+Exact gradient norm: 6.18449e-08
+Iterations: 3 / 100
+Backtracking reductions: 0
+Rate of convergence q: 1.88882
+Elapsed time: 0.0039 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 1
+
+--- NCG-FR: FD gradient ---
+
+Method: NCG-FR | gradient: FD | Hessian: not used
+hGrad: 1e-04
+Final f(x): -1.85084410156
+Solver gradient norm: 7.06251e-07
+Exact gradient norm: 7.06251e-07
+Iterations: 34 / 500
+Backtracking reductions: 33
+Rate of convergence q: 0.327355
+Elapsed time: 0.0107 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 1
+
+============================================================
+Dimension: n = 1000
+============================================================
+
+--- MODIFIED NEWTON: exact gradient, FD Hessian ---
+
+Method: Modified Newton | gradient: exact | Hessian: FD
+hHess: 1e-04
+Final f(x): -428.311464439
+Solver gradient norm: 3.98061e-08
+Exact gradient norm: 3.98061e-08
+Iterations: 5 / 100
+Backtracking reductions: 0
+Rate of convergence q: 1.80341
+Elapsed time: 0.0042 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 1
+
+--- MODIFIED NEWTON: FD gradient, FD Hessian ---
+
+Method: Modified Newton | gradient: FD | Hessian: FD
+hGrad: 1e-04
+hHess: 1e-04
+Final f(x): -428.311464439
+Solver gradient norm: 3.93678e-08
+Exact gradient norm: 3.93671e-08
+Iterations: 5 / 100
+Backtracking reductions: 0
+Rate of convergence q: 1.80342
+Elapsed time: 0.0039 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 1
+
+--- NCG-FR: FD gradient ---
+
+Method: NCG-FR | gradient: FD | Hessian: not used
+hGrad: 1e-04
+Final f(x): -428.311464439
+Solver gradient norm: 1.99783e-05
+Exact gradient norm: 1.99783e-05
+Iterations: 881 / 5000
+Backtracking reductions: 9949
+Rate of convergence q: -0.229918
+Elapsed time: 0.2319 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 1
+
+============================================================
+Dimension: n = 100000
+============================================================
+
+--- MODIFIED NEWTON: exact gradient, FD Hessian ---
+
+Method: Modified Newton | gradient: exact | Hessian: FD
+hHess: 1e-04
+Final f(x): -41444.6636203
+Solver gradient norm: 3.98061e-08
+Exact gradient norm: 3.98061e-08
+Iterations: 5 / 100
+Backtracking reductions: 0
+Rate of convergence q: 0.91839
+Elapsed time: 0.0174 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 1
+
+--- MODIFIED NEWTON: FD gradient, FD Hessian ---
+
+Method: Modified Newton | gradient: FD | Hessian: FD
+hGrad: 1e-04
+hHess: 1e-04
+Final f(x): -41444.6636203
+Solver gradient norm: 3.93585e-08
+Exact gradient norm: 7.03268e-08
+Iterations: 5 / 100
+Backtracking reductions: 0
+Rate of convergence q: 0.918415
+Elapsed time: 0.0285 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 1
+
+--- NCG-FR: FD gradient ---
+
+Method: NCG-FR | gradient: FD | Hessian: not used
+hGrad: 1e-04
+Final f(x): -41444.6636203
+Solver gradient norm: 9.70899e-03
+Exact gradient norm: 9.70899e-03
+Iterations: 7460 / 10000
+Backtracking reductions: 138468
+Rate of convergence q: -0.997065
+Elapsed time: 71.2913 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 1
+
+============================================================
+ATTEMPTED RUNS: 9
+RUNS SATISFYING BOTH GRADIENT CHECKS: 9
+NCG with exact gradient is already reported in Point 3.

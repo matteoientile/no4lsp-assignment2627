@@ -1,0 +1,234 @@
+RANDOM STARTING POINTS - DIAGONAL FUNCTION (p = 4)
+Seed: 357948 | hGrad = 1e-04 | hHess = 1e-04
+Five distinct runs per dimension
+Original reference distance: 2.213279e+00
+Periodic reference distance: 2.213279e+00
+
+============================================================
+Dimension: n = 2
+Reference gradient norm: 6.19211e-08
+Distance ||xbar-xhat||: 2.213279e+00
+Noise standard deviation: 8.589294e-01
+Distance ||xtilde-xbar||: 1.761148e+00
+Perturbed starting point: [2.6504581277; 0.3854833992]
+============================================================
+
+Method: Modified Newton | gradient: true | Hessian: true
+Gradient tolerance: 1.00e-06
+Final f(x): -1.85084410156
+Solver gradient norm: 4.96507e-16
+Exact gradient norm: 4.96507e-16
+Iterations: 5 / 100
+Backtracking reductions: 0
+Rate of convergence q: 2.97594
+Elapsed time: 0.0012 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 1
+
+Method: NCG (Fletcher-Reeves) | gradient: true | Hessian: --
+Gradient tolerance: 1.00e-06
+Final f(x): -1.85084410156
+Solver gradient norm: 9.09582e-07
+Exact gradient norm: 9.09582e-07
+Iterations: 29 / 500
+Backtracking reductions: 28
+Rate of convergence q: 0.740045
+Elapsed time: 0.0022 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 1
+
+Method: Modified Newton | gradient: true | Hessian: FD
+hHess: 1e-04
+Gradient tolerance: 1.00e-06
+Final f(x): -1.85084410156
+Solver gradient norm: 2.97548e-14
+Exact gradient norm: 2.97548e-14
+Iterations: 5 / 100
+Backtracking reductions: 0
+Rate of convergence q: 2.97593
+Elapsed time: 0.0016 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 1
+
+Method: Modified Newton | gradient: FD | Hessian: FD
+hGrad: 1e-04
+hHess: 1e-04
+Gradient tolerance: 1.00e-06
+Final f(x): -1.85084410156
+Solver gradient norm: 1.38778e-12
+Exact gradient norm: 3.36247e-13
+Iterations: 5 / 100
+Backtracking reductions: 0
+Rate of convergence q: 2.97597
+Elapsed time: 0.0006 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 1
+
+Method: NCG (Fletcher-Reeves) | gradient: FD | Hessian: --
+hGrad: 1e-04
+Gradient tolerance: 1.00e-06
+Final f(x): -1.85084410156
+Solver gradient norm: 9.09582e-07
+Exact gradient norm: 9.09582e-07
+Iterations: 29 / 500
+Backtracking reductions: 28
+Rate of convergence q: 0.740044
+Elapsed time: 0.0007 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 1
+Original reference distance: 3.234722e+03
+Periodic reference distance: 3.210355e+01
+
+============================================================
+Dimension: n = 1000
+Reference gradient norm: 3.84518e-08
+Distance ||xbar-xhat||: 3.210355e+01
+Noise standard deviation: 3.271266e+00
+Distance ||xtilde-xbar||: 1.071405e+02
+============================================================
+
+Method: Modified Newton | gradient: true | Hessian: true
+Gradient tolerance: 1.00e-06
+Final f(x): -428.311464439
+Solver gradient norm: 2.11134e-08
+Exact gradient norm: 2.11134e-08
+Iterations: 20 / 100
+Backtracking reductions: 14
+Rate of convergence q: 2.48705
+Elapsed time: 0.0055 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 1
+
+Method: NCG (Fletcher-Reeves) | gradient: true | Hessian: --
+Gradient tolerance: 2.00e-05
+Final f(x): -428.311464439
+Solver gradient norm: 1.51690e-05
+Exact gradient norm: 1.51690e-05
+Iterations: 2883 / 5000
+Backtracking reductions: 41594
+Rate of convergence q: -0.789577
+Elapsed time: 1.6196 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 1
+
+Method: Modified Newton | gradient: true | Hessian: FD
+hHess: 1e-04
+Gradient tolerance: 1.00e-06
+Final f(x): -428.311464439
+Solver gradient norm: 2.21251e-08
+Exact gradient norm: 2.21251e-08
+Iterations: 21 / 100
+Backtracking reductions: 11
+Rate of convergence q: 2.84026
+Elapsed time: 0.0084 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 1
+
+Method: Modified Newton | gradient: FD | Hessian: FD
+hGrad: 1e-04
+hHess: 1e-04
+Gradient tolerance: 1.00e-06
+Final f(x): -428.311464439
+Solver gradient norm: 2.11642e-08
+Exact gradient norm: 2.10217e-08
+Iterations: 20 / 100
+Backtracking reductions: 9
+Rate of convergence q: 2.79169
+Elapsed time: 0.0097 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 1
+
+Method: NCG (Fletcher-Reeves) | gradient: FD | Hessian: --
+hGrad: 1e-04
+Gradient tolerance: 2.00e-05
+Final f(x): -428.311464439
+Solver gradient norm: 1.66196e-05
+Exact gradient norm: 1.66196e-05
+Iterations: 3492 / 5000
+Backtracking reductions: 50929
+Rate of convergence q: 0.225247
+Elapsed time: 2.0564 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 1
+Original reference distance: 3.249992e+03
+Periodic reference distance: 3.163053e+02
+
+============================================================
+Dimension: n = 100000
+Reference gradient norm: 3.85760e-08
+Distance ||xbar-xhat||: 3.163053e+02
+Noise standard deviation: 1.026816e+01
+Distance ||xtilde-xbar||: 3.247506e+03
+============================================================
+
+Method: Modified Newton | gradient: true | Hessian: true
+Gradient tolerance: 1.00e-06
+Final f(x): -41444.6636203
+Solver gradient norm: 4.95200e-05
+Exact gradient norm: 4.95200e-05
+Iterations: 100 / 100
+Backtracking reductions: 68
+Rate of convergence q: NaN
+Elapsed time: 0.3155 s
+Status: Maximum number of iterations reached
+Gradient check passed: 0
+Rate note: Order not computable from the last three steps
+
+Method: NCG (Fletcher-Reeves) | gradient: true | Hessian: --
+Gradient tolerance: 1.00e-02
+Final f(x): -41444.6636203
+Solver gradient norm: 9.85684e-03
+Exact gradient norm: 9.85684e-03
+Iterations: 6971 / 10000
+Backtracking reductions: 130409
+Rate of convergence q: -0.0201479
+Elapsed time: 103.6495 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 1
+
+Method: Modified Newton | gradient: true | Hessian: FD
+hHess: 1e-04
+Gradient tolerance: 1.00e-06
+Final f(x): -41444.6636203
+Solver gradient norm: 8.92558e-05
+Exact gradient norm: 8.92558e-05
+Iterations: 46 / 100
+Backtracking reductions: 88
+Rate of convergence q: -0
+Elapsed time: 0.2559 s
+Status: Stopped because the iterate did not change
+Gradient check passed: 0
+Rate note: Estimate from a run that did not reach the gradient tolerance
+
+Method: Modified Newton | gradient: FD | Hessian: FD
+hGrad: 1e-04
+hHess: 1e-04
+Gradient tolerance: 1.00e-06
+Final f(x): -41444.6636203
+Solver gradient norm: 6.18431e-05
+Exact gradient norm: 6.18429e-05
+Iterations: 100 / 100
+Backtracking reductions: 17
+Rate of convergence q: -6.51711
+Elapsed time: 0.4178 s
+Status: Maximum number of iterations reached
+Gradient check passed: 0
+Rate note: Estimate from a run that did not reach the gradient tolerance
+
+Method: NCG (Fletcher-Reeves) | gradient: FD | Hessian: --
+hGrad: 1e-04
+Gradient tolerance: 1.00e-02
+Final f(x): -41444.6636203
+Solver gradient norm: 9.93429e-03
+Exact gradient norm: 9.93429e-03
+Iterations: 6990 / 10000
+Backtracking reductions: 130726
+Rate of convergence q: -1.00498
+Elapsed time: 108.8553 s
+Status: Gradient tolerance satisfied
+Gradient check passed: 1
+
+============================================================
+TOTAL RUNS: 15
+GRADIENT CHECKS PASSED: 12
+NCG with exact gradient is executed only once per dimension.
