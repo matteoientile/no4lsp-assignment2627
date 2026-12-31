@@ -1,7 +1,7 @@
 function [xk, fk, gradfk_norm, k, xseq, btseq, q_exp, q_note, flag] = ...
     ncg_backtrack(x0, f, gradf, kmax, tolgrad, c1, rho, btmax, type, alpha0)
 % Nonlinear Conjugate Gradient with Armijo backtracking
-% Project choice: PR for Point 1 and FR for Point 2 
+% Project choice: PR for Point 1 and FR for Point 2
 
 % Input check
 if type ~= "FR" && type ~= "PR"
@@ -31,19 +31,17 @@ stepseq = zeros(1, kmax);  % step norms for the convergence estimate
 % Outer iteration - Nonlinear Conjugate Gradient
 while gradfk_norm > tolgrad && k < kmax
 
-    % Check the descent property and restart if necessary
-    % With inexact Armijo backtracking, FR and PR may generate a
-    % direction that is not a descent direction.
-    % Reference: Nocedal & Wright, Numerical Optimization, 2nd ed.,
-    % Section 5.2, pp. 123-125, Eq. (5.45) PR+
+    % Check whether the current direction is a descent direction
+    % Armijo backtracking alone does not guarantee this property
+    % If necessary, discard the previous direction by setting beta_k to zero
+    % Reference: Nocedal and Wright, Section 5.2, on descent and restarts
 
     gradfk_pk = gradfk' * pk;
 
-    if gradfk_pk >= 0 
-        pk = -gradfk;  % restart to steepest descent
-        gradfk_pk = gradfk' * pk;  % recompute the slope for Armijo
+    if gradfk_pk >= 0
+        pk = -gradfk;  % restart with the steepest descent direction
+        gradfk_pk = gradfk' * pk;  % update the slope for Armijo
     end
-
 
     % Initial trial point
     alphak = alpha0;

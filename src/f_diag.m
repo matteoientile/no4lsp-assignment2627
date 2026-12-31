@@ -5,7 +5,7 @@ function fx = f_diag(x, p)
 x = x(:);  % column vector for the component-wise products
 n = numel(x);  % count the number of variables in x
 
-if n < 2 
+if n < 2
     error('The assignment uses dimensions n >= 2');
 end
 

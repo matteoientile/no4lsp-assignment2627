@@ -1,5 +1,5 @@
 function gamma = gamma_diag(i, p)
-% Compute the coefficients gamma_i(p) 
+% Compute the coefficients gamma_i(p)
 % i = index of the coefficient; p = parameter assigned to our group (4)
 
 if ~isscalar(p) || p ~= floor(p) || p < 0 || p > 9
