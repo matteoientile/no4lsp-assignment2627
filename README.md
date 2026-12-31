@@ -1,62 +1,149 @@
 # Numerical Optimization for Large Scale Problems
 
-**Assignment 1.1 — Derivative-Based Methods**  
-Politecnico di Torino | MSc in Data Science and Engineering  
+## Assignment 1.1 – Derivative-Based Methods for Unconstrained Optimization
+
+**Politecnico di Torino**  
+MSc in Data Science and Engineering  
 Academic Year 2026–2027
 
-## Overview
+**Authors**
+- Matteo Ientile
+- Sofia Mirra
 
-This repository contains the MATLAB implementation and numerical analysis developed for Assignment 1.1 of the *Numerical Optimization for Large Scale Problems* course at Politecnico di Torino.
+[Final project report](NumOptReport2627_Ientile_Mirra.pdf)
 
-The project focuses on derivative-based methods for large-scale unconstrained optimization, comparing their convergence behavior, computational efficiency, and numerical accuracy across problems with different Hessian structures.
+## Project Overview
 
-## Team Members
+This project investigates the performance of derivative-based
+optimization methods for large-scale unconstrained problems.
 
-| Student | Student ID |
-|---|---|
-| Matteo Ientile | To be added |
-| Sofia Mirra | S378841 |
+Two objective functions with different Hessian structures are
+considered across three problem dimensions, n = 2, 10³ and 10⁵.
 
-## Assignment Description
+The numerical experiments assess convergence, computational cost,
+derivative approximation accuracy and sensitivity to the starting
+point.
 
-The assignment considers two test functions defined in the official coursework:
+## Assignment Functions
 
-- **Non-diagonal Hessian:** a function with a sparse, non-diagonal Hessian matrix (Appendix A.1)
-- **Diagonal Hessian:** a parametric function with a diagonal Hessian matrix (Appendix A.2)
-
-The following numerical methods have been selected for implementation:
-
-| Method | Non-diagonal Hessian | Diagonal Hessian |
+| Function | Hessian structure | NCG variant |
 |---|---|---|
-| Nonlinear Conjugate Gradient | Polak-Ribière | Fletcher-Reeves |
-| Modified Newton | Backtracking | Backtracking |
+| Problem 79 (q = 8) | Sparse pentadiagonal | Polak–Ribière |
+| Problem 16 (p = 4) | Diagonal | Fletcher–Reeves |
 
-The numerical experiments consider problem dimensions \(n=2,\ 10^3,\ 10^5\), with exact and finite-difference derivatives.
+Modified Newton is implemented for both functions, exploiting
+their respective Hessian structures.
 
-The analysis includes convergence performance, parameter configurations, sensitivity to initial points, and visualization of optimization trajectories.
+## Implemented Methods
+
+- Nonlinear Conjugate Gradient (NCG)
+  - Fletcher–Reeves
+  - Polak–Ribière
+  - Descent direction restart
+
+- Modified Newton
+  - Hessian correction
+  - Sparse Cholesky factorization
+  - Componentwise solution for diagonal Hessians
+
+Both methods use an Armijo backtracking line search.
+
+The implementation also includes analytical derivatives,
+structure-aware finite differences and experimental convergence
+order estimation.
 
 ## Repository Structure
 
-| Path | Description |
+| Directory | Description |
 |---|---|
-| `src/` | MATLAB implementations of the optimization methods, objective functions, gradients, and Hessians |
-| `main.m` | Main MATLAB script for the assignment |
-| `report/` | LaTeX report and numerical analysis |
-| `figures/` | Plots and visualizations of the experimental results |
+| `src/` | Objective functions, derivatives, optimization algorithms and auxiliary functions |
+| `test/` | Numerical experiments and validation scripts |
+| `test_results/` | Numerical results stored in tab-delimited text files |
+| `figures/` | Optimization paths exported as vector PDF files |
 
-Additional scripts and numerical experiments are developed as the assignment progresses.
+Additional validation scripts and the Jupyter notebook are retained
+as supplementary material and are not required to reproduce the
+reported experiments.
 
-## Tools and Technologies
+## Requirements
 
-**MATLAB** is used for numerical implementations and experiments, while **LaTeX** is used to prepare the final report.
+A recent MATLAB installation is required to run the numerical
+experiments.
 
-Python and SymPy are also used as supporting tools for symbolic derivative calculations and verification.
+The optimization algorithms are implemented directly in MATLAB.
+No external optimization solver is required.
 
-## Course Information
+## Running the Experiments
 
-**Course:** Numerical Optimization for Large Scale Problems  
-**Instructor:** Prof. Sandra Pieraccini, Dott. Francesco Della Santa  
-**Institution:** Politecnico di Torino  
-**Academic Year:** 2026–2027
+Open MATLAB and set the repository root as the current folder.
 
-The project follows the requirements and reporting guidelines of the official Assignment 1.1.
+Run the following commands in order:
+
+```matlab
+addpath('src')
+addpath('test')
+
+test_ncg_modnewton;
+test_fd;
+test_random;
+test_plot;
+```
+
+| Script | Description | Assignment |
+|---|---|---|
+| `test_ncg_modnewton.m` | Exact derivatives and suggested starting points | Point 3 |
+| `test_fd.m` | Finite-difference approximations and step selection | Point 4 |
+| `test_random.m` | Experiments from perturbed starting points | Point 5 |
+| `test_plot.m` | Two-dimensional optimization paths | Point 6 |
+
+The execution order is important because the random experiments
+reuse the reference solutions and finite-difference configurations
+from the preceding tests.
+
+The plotting script uses the starting points and configurations
+recorded by the random experiments.
+
+Running the scripts overwrites the corresponding numerical results
+and figures.
+
+## Numerical Results
+
+| File | Content |
+|---|---|
+| `ncg_modnewton_results.txt` | 12 exact-derivative experiments |
+| `fd_results.txt` | 54 finite-difference trials, including 18 selected configurations |
+| `random_results.txt` | 30 experiments from perturbed starting points |
+
+Finite-difference steps are selected among 10⁻⁴, 10⁻⁸ and 10⁻¹².
+
+The random experiments use seed `357948` and retain the solver
+parameters and finite-difference steps selected in the previous
+experiments.
+
+The reported stopping criteria distinguish between convergence
+according to the gradient supplied to the solver and an independent
+verification using the exact gradient.
+
+Execution times may vary depending on hardware, MATLAB version
+and system load.
+
+## Optimization Paths
+
+The two-dimensional experiments are available as vector figures.
+
+- [Non-diagonal function – Problem 79](figures/paths_problem79_n2.pdf)
+- [Diagonal function – Problem 16](figures/paths_problem16_n2.pdf)
+
+## References
+
+- Numerical Optimization for Large Scale Problems, course slides,
+  laboratory notes and Assignment 1.1, Professors Pieraccini and
+  Della Santa, Politecnico di Torino, 2026–2027.
+- J. Nocedal and S. J. Wright, *Numerical Optimization*,
+  2nd edition, Springer, 2006.
+
+## Academic Context
+
+This repository contains the implementation and numerical
+experiments developed for Assignment 1.1 of the Numerical
+Optimization for Large Scale Problems course.
